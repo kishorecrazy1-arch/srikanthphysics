@@ -336,6 +336,81 @@ interface WebinarForm {
   country: string;
 }
 
+const webinarAP: WebinarData = {
+  eyebrow: "FREE LIVE WEBINAR · SATURDAY, 19 DECEMBER 2026",
+  heading: (
+    <>
+      Score a <span>5</span> in AP Physics Exams 2027
+    </>
+  ),
+  subheading:
+    "Join our free live webinar for AP Physics 1, AP Physics 2, AP Physics C: Mechanics and AP Physics C: Electricity & Magnetism students and parents.",
+  description:
+    "📅 Saturday, December 19, 2026 · USA: 12:00 PM EST | 11:00 AM CST | 10:00 AM MST | 9:00 AM PST | 8:00 AM AKST | 7:00 AM HST · India: 10:30 PM IST · Live on Zoom · For: Grades 9–12, students and parents in the USA and India",
+  event: "Free Webinar - AP Physics Score 5 - 19 December 2026",
+  badges: [
+    { icon: "📅", text: "Sat, 19 Dec 2026" },
+    { icon: "🕒", text: "12:00 PM EST · 10:30 PM IST" },
+    { icon: "💻", text: "Live on Zoom" },
+    { icon: "👨‍🏫", text: "Srikanth Sir" },
+    { icon: "🎓", text: "Grades 9–12" },
+  ],
+  whyAttend: [
+    "Course-wise exam strategy for the May 2027 AP exams",
+    "Worked exam-style problems",
+    "How to plan the next four months",
+    "How small-batch and 1-to-1 mentoring work",
+  ],
+  audience: [
+    "AP Physics 1 students (Grades 9–12, USA & India)",
+    "AP Physics 2 students",
+    "AP Physics C: Mechanics students",
+    "AP Physics C: Electricity & Magnetism students",
+    "Parents of AP Physics students",
+  ],
+  agendaTitle: "Our AP Physics Results So Far",
+  agenda: [
+    {
+      time: "Rishi Chinthakayala",
+      topic: "5/5 in AP Physics 1 (algebra-based)",
+      sub: "Grade 10 · Tompkins High School, Katy, USA · 2026",
+    },
+    {
+      time: "Ahil Teegavarapu",
+      topic: "4/5 in AP Physics 1 (algebra-based)",
+      sub: "Grade 10 · Carmel High School, Carmel, USA · 2026",
+    },
+    {
+      time: "Phaneendranath Regula",
+      topic: "4/5 in AP Physics 1 (algebra-based)",
+      sub: "Grade 10 · Cypress Woods High School, Cypress, USA · 2026",
+    },
+    {
+      time: "Sriya Buddharaju",
+      topic: "5/5 in AP Physics C: Mechanics",
+      sub: "Grade 11 · Delhi Public School, Hyderabad, India · 2025",
+    },
+  ],
+  takeaways: [
+    "AP Physics 1 exam strategy",
+    "AP Physics 2 exam strategy",
+    "AP Physics C: Mechanics strategy",
+    "AP Physics C: E&M strategy",
+    "4-month study plan to May 2027",
+  ],
+  note:
+    "We also teach AP Chemistry, AP Calculus and AP Math, with courses for IIT-JEE, NEET, IB, IGCSE, CBSE and SAT. About the teacher: Srikanth Sir has an M.Tech and 13+ years' experience, and was formerly faculty at ACE Engineering Academy and Unacademy.",
+  showClassDropdown: true,
+  academicLevelOptions: [
+    { value: "9", label: "9th Grade" },
+    { value: "10", label: "10th Grade" },
+    { value: "11", label: "11th Grade" },
+    { value: "12", label: "12th Grade" },
+    { value: "parent", label: "Parent" },
+  ],
+  regSub: "Register free — Zoom link will be emailed after you register.",
+};
+
 const webinar0: WebinarData = {
   eyebrow: "LIVE 8-WEEK PROGRAM · STARTS SUNDAY, 5 JULY 2026",
   heading: (
@@ -840,7 +915,7 @@ function WebinarSection({ data }: { data: WebinarData }) {
               <div className="whatsapp-alt">
                 Or register via WhatsApp:{" "}
                 <a
-                  href="https://wa.me/919492937716?text=Hi%20Srikanth%20Sir%2C%20I%20want%20to%20register%20for%20the%20free%20webinar%20on%2028%20June%202026"
+                  href={`https://wa.me/919492937716?text=Hi%20Srikanth%20Sir%2C%20I%20want%20to%20register%20for%20the%20free%20webinar%20on%20${encodeURIComponent(data.event)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -868,30 +943,39 @@ export function Webinar() {
             className={`tab-btn ${activeTab === 0 ? "active" : ""}`}
             onClick={() => setActiveTab(0)}
           >
-            <span className="tab-label">Program · Every Sunday, 11:00 AM</span>
-            <span className="tab-title">Quantum Circuits &amp; Foundation</span>
+            <span className="tab-label">Webinar · 19 Dec 2026</span>
+            <span className="tab-title">AP Physics Score 5</span>
           </button>
           <button
             type="button"
             className={`tab-btn ${activeTab === 1 ? "active" : ""}`}
             onClick={() => setActiveTab(1)}
           >
-            <span className="tab-label">Webinar 1 · 6:00 PM</span>
-            <span className="tab-title">IIT-JEE &amp; NEET Guidance</span>
+            <span className="tab-label">Program · Every Sunday, 11:00 AM</span>
+            <span className="tab-title">Quantum Circuits &amp; Foundation</span>
           </button>
           <button
             type="button"
             className={`tab-btn ${activeTab === 2 ? "active" : ""}`}
             onClick={() => setActiveTab(2)}
           >
-            <span className="tab-label">Webinar 2 · 11:00 AM</span>
+            <span className="tab-label">Webinar · 6:00 PM</span>
+            <span className="tab-title">IIT-JEE &amp; NEET Guidance</span>
+          </button>
+          <button
+            type="button"
+            className={`tab-btn ${activeTab === 3 ? "active" : ""}`}
+            onClick={() => setActiveTab(3)}
+          >
+            <span className="tab-label">Webinar · 11:00 AM</span>
             <span className="tab-title">Quantum Computing</span>
           </button>
         </div>
 
-        {activeTab === 0 && <WebinarSection data={webinar0} />}
-        {activeTab === 1 && <WebinarSection data={webinar1} />}
-        {activeTab === 2 && <WebinarSection data={webinar2} />}
+        {activeTab === 0 && <WebinarSection data={webinarAP} />}
+        {activeTab === 1 && <WebinarSection data={webinar0} />}
+        {activeTab === 2 && <WebinarSection data={webinar1} />}
+        {activeTab === 3 && <WebinarSection data={webinar2} />}
 
         <div className="courses-strip">
           <strong>From Srikanth&apos;s Academy — Academic &amp; Career Guidance Programs</strong>
