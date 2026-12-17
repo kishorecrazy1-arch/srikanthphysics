@@ -679,7 +679,7 @@ function WebinarSection({ data }: { data: WebinarData }) {
         event: data.event,
       });
 
-      await fetch(WEBHOOK_URL, {
+      const res = await fetch(WEBHOOK_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify({
@@ -687,26 +687,15 @@ function WebinarSection({ data }: { data: WebinarData }) {
           email: display.email,
           phone: display.phone,
           course: display.course,
-          courses: display.course,
-          batch: display.course,
-          grade: display.grade,
-          academicLevel: display.academicLevel,
-          institution: display.institution,
-          institutionAcademy: display.institutionAcademy,
-          academy: display.institutionAcademy,
-          college: display.institutionAcademy,
-          collegeName: display.institutionAcademy,
           city: display.city,
           country: display.country,
-          location: display.location,
-          timestamp: display.timestamp,
-          adminNotificationHtml: buildAdminNotificationHtml(display),
-          adminNotificationText: buildAdminNotificationText(display),
+          institution: display.institution,
+          academicLevel: display.academicLevel,
           event: data.event,
-          source: "webinar-page",
-          referrer: "webinar-page",
+          timestamp: display.timestamp,
         }),
       });
+      if (!res.ok) throw new Error(`Formspree error: ${res.status}`);
       setSubmitted(true);
     } catch {
       setError("Something went wrong. Please WhatsApp us at +91 94929 37716.");
