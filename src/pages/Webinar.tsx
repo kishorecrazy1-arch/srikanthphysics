@@ -681,7 +681,7 @@ function WebinarSection({ data }: { data: WebinarData }) {
 
       await fetch(WEBHOOK_URL, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify({
           name: display.name,
           email: display.email,
