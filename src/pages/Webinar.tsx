@@ -623,7 +623,7 @@ const webinar2: WebinarData = {
   ],
 };
 
-const WEBHOOK_URL = "https://manasapadavala.app.n8n.cloud/webhook/demo-booking";
+const WEBHOOK_URL = "https://formspree.io/f/xwlbqygk";
 
 function WebinarSection({ data }: { data: WebinarData }) {
   const [form, setForm] = useState<WebinarForm>({
